@@ -1,0 +1,2857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SUN TEST</title>
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Spectral:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+   1. DESIGN SYSTEM: COLORS, FONTS, AND PAGE STYLING
+   ========================================================= */
+
+:root {
+    --bg: #080D19;
+    --panel: #101827;
+    --line: #223049;
+    --cy: #55D6E8;
+    --pu: #8B7CFF;
+    --go: #FFCB70;
+    --mu: #8FA3BF;
+
+    color-scheme: dark;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: #080D19;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #080D19;
+    background-image:
+        radial-gradient(1px 1px at 12% 20%, #fff9, transparent),
+        radial-gradient(1px 1px at 72% 55%, #fff7, transparent),
+        radial-gradient(1.5px 1.5px at 40% 88%, #fff8, transparent);
+    background-attachment: fixed;
+    color: #fff;
+    font: 16px/1.55 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--bg);
+    z-index: 10;
+}
+
+/* Navigation bar */
+
+nav {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 9;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    padding: 10px 20px;
+    flex-wrap: wrap;
+}
+
+nav b {
+    font: 700 20px Spectral, serif;
+    margin-right: auto;
+    letter-spacing: .06em;
+}
+
+nav a {
+    color: var(--mu);
+    text-decoration: none;
+    padding: 6px 12px;
+}
+
+nav a.on {
+    color: #fff;
+    box-shadow: inset 0 -2px var(--go);
+}
+
+/* Main page layout */
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 24px 20px 60px;
+}
+
+/* Headings and text */
+
+h1, h2, h3 {
+    font-family: Spectral, Georgia, serif;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(34px, 6vw, 58px);
+    margin: 0 0 12px;
+}
+
+h2 {
+    font-size: 28px;
+    margin: 34px 0 12px;
+}
+
+h3 {
+    font-size: 21px;
+    margin: 30px 0 6px;
+}
+
+p {
+    max-width: 68ch;
+}
+
+.lead {
+    color: var(--mu);
+    font-size: 18px;
+}
+
+.mu {
+    color: var(--mu);
+}
+
+/* Panels and grid layouts */
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 16px;
+}
+
+.g2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.g3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+/* Responsive layouts */
+
+@media(max-width:800px) {
+    .g2, .g3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Buttons */
+
+.btn, button {
+    font: 600 15px 'IBM Plex Sans', sans-serif;
+    cursor: pointer;
+    border-radius: 3px;
+    padding: 10px 16px;
+    background: var(--go);
+    color: #1a1200;
+    border: 1px solid var(--go);
+    text-decoration: none;
+    display: inline-block;
+    margin: 0 6px 8px 0;
+}
+
+.btn.s, button.s {
+    background: none;
+    color: var(--cy);
+    border-color: var(--cy);
+}
+
+.big {
+    font-size: 17px;
+    padding: 14px 22px;
+}
+
+/* Planet preset buttons */
+
+.pre {
+    padding: 4px 10px;
+    font-size: 13px;
+    background: none;
+    color: var(--mu);
+    border-color: var(--line);
+    margin: 2px 4px 0 0;
+}
+
+.pre.on {
+    color: #fff;
+    border-color: var(--cy);
+}
+
+/* Accessibility */
+
+:focus-visible {
+    outline: 2px solid var(--cy);
+    outline-offset: 2px;
+}
+
+/* Sliders and labels */
+
+label {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+    font-weight: 600;
+}
+
+.o {
+    color: var(--go);
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: var(--cy);
+}
+
+small, .cap {
+    color: var(--mu);
+    font-size: 13px;
+    display: block;
+}
+
+/* Statistics */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.stats div {
+    border-left: 2px solid var(--pu);
+    padding-left: 10px;
+    color: var(--mu);
+    font-size: 13px;
+}
+
+.stats b {
+    display: block;
+    color: #fff;
+    font-size: 17px;
+}
+
+/* Tags and data tables */
+
+.tag {
+    display: inline-block;
+    border: 1px solid var(--go);
+    color: var(--go);
+    padding: 2px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.verdict {
+    font: 700 26px Spectral, serif;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 14px;
+}
+
+td, th {
+    border-bottom: 1px solid var(--line);
+    padding: 6px;
+    text-align: left;
+}
+
+/* Homepage hero */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 28px;
+    align-items: center;
+}
+
+@media(max-width:800px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+}
+
+.big-n {
+    font: 700 30px Spectral, serif;
+    color: var(--go);
+}
+
+/* Reduced-motion accessibility setting */
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        transition: none!important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     2. MAIN NAVIGATION
+     Links switch between the page sections.
+     ========================================================= -->
+
+<nav>
+    <b>SUN TEST</b>
+    <a href="#home">Home</a>
+    <a href="#designer">Planet Designer</a>
+    <a href="#lab">Detection Lab</a>
+    <a href="#science">Science Center</a>
+    <a href="#about">About</a>
+</nav>
+
+<!-- =========================================================
+     3. MAIN CONTENT CONTAINER
+     All page sections live inside this container.
+     ========================================================= -->
+
+<main>
+
+<!-- =========================================================
+     4. HOME PAGE
+     Introduction and overview of the experiment.
+     ========================================================= -->
+
+<section id="home" class="pg">
+
+    <div class="hero">
+
+        <div>
+            <h1>Could Aliens Find Earth?</h1>
+
+            <p class="lead">
+                Hide a planet inside the Sun’s brightness data.
+                Then find out if an alien astronomer could detect it.
+            </p>
+
+            <a class="btn big" href="#designer">
+                Launch Simulation
+            </a>
+
+            <a class="btn s big" href="#science">
+                Explore the Science
+            </a>
+        </div>
+
+        <div class="panel">
+            <canvas id="hc" width="640" height="360"></canvas>
+
+            <span class="cap">
+                A Jupiter-size planet crossing the Sun.
+                Relative brightness: <b id="hb"></b>
+            </span>
+        </div>
+
+    </div>
+
+    <h2>Three steps</h2>
+
+    <div class="g3">
+
+        <div class="panel">
+            <h3>1. Design a planet</h3>
+            <p class="mu">
+                Choose its size, orbit and how long the alien watches.
+            </p>
+        </div>
+
+        <div class="panel">
+            <h3>2. Hide it in the Sun’s brightness</h3>
+            <p class="mu">
+                Inject its transits into simulated, noisy solar data.
+            </p>
+        </div>
+
+        <div class="panel">
+            <h3>3. Search for the hidden planet</h3>
+            <p class="mu">
+                Run a period-search algorithm and see if the planet
+                stands out from the noise.
+            </p>
+        </div>
+
+    </div>
+
+    <h2>How much light does a planet block?</h2>
+
+    <div class="g3">
+
+        <div class="panel">
+            <div class="big-n">≈ 84 ppm</div>
+            Earth
+        </div>
+
+        <div class="panel">
+            <div class="big-n">≈ 1,000 ppm</div>
+            Neptune
+        </div>
+
+        <div class="panel">
+            <div class="big-n">≈ 10,000 ppm</div>
+            Jupiter
+        </div>
+
+    </div>
+
+    <p class="mu">
+        ppm means parts per million: 1 ppm is a one-in-a-million change.
+        Earth dims the Sun by about 0.0084%.
+    </p>
+
+</section>
+
+
+<!-- =========================================================
+     5. PLANET DESIGNER
+     Controls for choosing a simulated planet.
+     ========================================================= -->
+
+<section id="designer" class="pg" hidden>
+
+    <h1>Planet Designer</h1>
+
+    <p class="lead">
+        Build your planet. Every number updates as you change it.
+    </p>
+
+    <div class="g2">
+
+        <div class="panel" id="dctl"></div>
+
+        <div class="panel">
+
+            <canvas id="pv" width="320" height="200"></canvas>
+
+            <div class="stats">
+
+                <div>
+                    Radius
+                    <b data-v="rad"></b>
+                </div>
+
+                <div>
+                    Orbital period
+                    <b data-v="per"></b>
+                </div>
+
+                <div>
+                    Transit depth
+                    <b data-v="ppm"></b>
+                </div>
+
+                <div>
+                    Depth as percent
+                    <b data-v="pct"></b>
+                </div>
+
+                <div>
+                    Expected transits
+                    <b data-v="exp"></b>
+                </div>
+
+                <div>
+                    Observation
+                    <b data-v="dur"></b>
+                </div>
+
+            </div>
+
+            <small>
+                Depth = (planet radius ÷ Sun radius)².
+                The Sun is 109.2 Earth radii.
+            </small>
+
+        </div>
+
+    </div>
+
+    <h2>Transit simulation</h2>
+
+    <div class="panel">
+
+        <canvas id="tc" width="900" height="360"></canvas>
+
+        <p id="tb" class="cap"></p>
+
+        <button id="pl">Play</button>
+        <button id="pa" class="s">Pause</button>
+        <button id="rs" class="s">Reset</button>
+
+        <label style="display:inline-flex;gap:8px;margin-left:10px">
+            <input type="checkbox" id="ex">
+            Magnify planet ×10
+        </label>
+
+        <small>
+            Planet and Sun are drawn to true scale unless you magnify.
+            The curve below the Sun is brightness, zoomed to the dip.
+        </small>
+
+    </div>
+
+    <p style="margin-top:20px">
+        <a class="btn big" href="#lab">
+            TAKE PLANET TO DETECTION LAB
+        </a>
+    </p>
+
+</section>
+
+
+<!-- =========================================================
+     6. DETECTION LAB
+     Inject a transit and run the detection search.
+     ========================================================= -->
+
+<section id="lab" class="pg" hidden>
+
+    <h1>Detection Lab</h1>
+
+    <p class="lead">
+        Inject your planet into the Sun, then try to find it.
+    </p>
+
+    <div class="g2">
+
+        <div class="panel" id="lctl"></div>
+
+        <div class="panel">
+
+            <div class="stats">
+
+                <div>
+                    Planet
+                    <b data-v="rad"></b>
+                </div>
+
+                <div>
+                    Orbital period
+                    <b data-v="per"></b>
+                </div>
+
+                <div>
+                    Transit depth
+                    <b data-v="ppm"></b>
+                </div>
+
+                <div>
+                    Transit lasts
+                    <b data-v="td"></b>
+                </div>
+
+                <div>
+                    Observation
+                    <b data-v="dur"></b>
+                </div>
+
+                <div>
+                    Visible transits
+                    <b id="vis"></b>
+                </div>
+
+            </div>
+
+            <button id="inj">
+                INJECT PLANET INTO SUN
+            </button>
+
+            <button id="srch" class="s">
+                SEARCH FOR HIDDEN PLANET
+            </button>
+
+            <br>
+
+            <button id="reg" class="s">
+                Regenerate solar noise
+            </button>
+
+            <button id="rst" class="s">
+                Reset experiment
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+
+        <span class="tag">SIMULATED SOLAR DATA</span>
+
+        <small style="display:inline">
+            Generated in your browser. Not real observations.
+        </small>
+
+        <canvas id="lc" width="1000" height="360"></canvas>
+
+        <label style="justify-content:flex-start;gap:14px;font-weight:400">
+
+            View
+
+            <select id="win">
+                <option value="0">Whole observation</option>
+                <option value="120">First 120 days</option>
+                <option value="30">First 30 days</option>
+            </select>
+
+            <span>
+                <input type="checkbox" id="key">
+                Show true transit times
+            </span>
+
+        </label>
+
+        <small>
+            Gold: Sun alone (rotation variability plus noise).
+            Cyan: Sun plus your planet.
+            At small depths the dips hide inside the wiggles.
+        </small>
+
+    </div>
+
+    <div id="res" class="panel" style="margin-top:20px" hidden></div>
+
+    <h2>Observation experiment</h2>
+
+    <p class="mu">
+        Does watching longer help? This runs the same search on
+        0.5, 1, 2, 5 and 10 years of the same data with your planet injected.
+    </p>
+
+    <button id="cmp">
+        Compare observation lengths
+    </button>
+
+    <span id="st" class="mu"></span>
+
+    <div id="cmpo"></div>
+
+</section>
+
+
+<!-- =========================================================
+     7. SCIENCE CENTER
+     Interactive demonstrations of transit astronomy.
+     ========================================================= -->
+
+<section id="science" class="pg" hidden>
+
+    <h1>Science Center</h1>
+
+    <h3>Exoplanets</h3>
+
+    <p>
+        An exoplanet orbits a star other than our Sun.
+        Thousands are known. Most were found by watching stars
+        for tiny, repeating changes.
+    </p>
+
+    <h3>The transit method</h3>
+
+    <p>
+        When a planet crosses in front of its star,
+        a little starlight is blocked.
+        Drag the slider to move the planet.
+    </p>
+
+    <div class="panel">
+
+        <canvas id="sc" width="900" height="360"></canvas>
+
+        <input
+            type="range"
+            id="scrub"
+            min="-150"
+            max="150"
+            value="-150"
+            aria-label="Planet position"
+        >
+
+    </div>
+
+    <h3>Transit depth</h3>
+
+    <p>
+        Bigger planets block more light:
+        depth = (Rp / Rs)².
+        Pick a planet to see its shadow on the Sun.
+    </p>
+
+    <div class="panel">
+
+        <canvas id="zc" width="500" height="260"></canvas>
+
+        <button class="s zb" data-z="1">Earth</button>
+        <button class="s zb" data-z="3.88">Neptune</button>
+        <button class="s zb" data-z="11.2">Jupiter</button>
+
+        <p id="zt"></p>
+
+    </div>
+
+    <h3>Light curves and multiple transits</h3>
+
+    <p>
+        A light curve plots brightness against time.
+        One dip could be a fluke. Dips that repeat on a fixed
+        schedule are far harder to explain without a planet.
+        Try burying a planet in noise, then add transits.
+    </p>
+
+    <div class="panel">
+
+        <canvas id="sl" width="900" height="300"></canvas>
+
+        <label>
+            Planet depth
+            <span class="o" id="s1o"></span>
+        </label>
+
+        <input
+            type="range"
+            id="s1"
+            min="50"
+            max="3000"
+            step="50"
+            value="1000"
+        >
+
+        <label>
+            Noise
+            <span class="o" id="s2o"></span>
+        </label>
+
+        <input
+            type="range"
+            id="s2"
+            min="20"
+            max="800"
+            step="10"
+            value="300"
+        >
+
+        <label>
+            Number of transits
+            <span class="o" id="s3o"></span>
+        </label>
+
+        <input
+            type="range"
+            id="s3"
+            min="1"
+            max="6"
+            value="1"
+        >
+
+    </div>
+
+    <h3>Stellar variability and sunspots</h3>
+
+    <p>
+        Stars flicker. Sunspots are cooler, darker patches that
+        dim the Sun as they rotate across it, so planet dips
+        must be told apart from starspot dips.
+    </p>
+
+    <div class="panel g2">
+
+        <canvas id="ss" width="260" height="260"></canvas>
+
+        <div>
+
+            <label>
+                Sunspot groups
+                <span class="o" id="sso"></span>
+            </label>
+
+            <input
+                type="range"
+                id="sn"
+                min="0"
+                max="12"
+                value="3"
+            >
+
+            <p id="stx"></p>
+
+            <small>
+                Dimming per group (about 250 ppm) is a rough illustration.
+            </small>
+
+        </div>
+
+    </div>
+
+    <h3>Why Earth is hard to detect</h3>
+
+    <p>
+        Earth’s dip is only 84 ppm and lasts about 13 hours once a year.
+        Normal solar flicker is several times larger.
+        Seeing it takes many transits, so many years of watching.
+    </p>
+
+</section>
+
+
+<!-- =========================================================
+     8. ABOUT PAGE
+     Explains the simulation, methods, and limitations.
+     ========================================================= -->
+
+<section id="about" class="pg" hidden>
+
+    <h1>About SUN TEST</h1>
+
+    <p class="lead">
+        An experiment in your browser:
+        could an alien astronomer find Earth in the Sun’s brightness?
+    </p>
+
+    <h3>How it works</h3>
+
+    <p>
+        You design a planet. The lab generates simulated solar brightness
+        (a 27-day rotation signal, a 9-day signal, slow drifts and noise).
+        Injecting the planet multiplies that data by its transit dips,
+        with timing from its period. The search then bins and detrends
+        the data, folds it at thousands of trial periods, and finds
+        the deepest repeating dip. Detected means signal-to-noise
+        of at least 7.1 and a period within 3% of the true one.
+        Below 5 means not detected. Between them is inconclusive.
+    </p>
+
+    <h3>Skills combined</h3>
+
+    <p>
+        Astronomy, mathematics, programming, data visualization
+        and scientific experimentation, in plain HTML, CSS and JavaScript.
+    </p>
+
+    <h3>Limitations</h3>
+
+    <p>
+        All data is simulated. Transits are boxes with no limb darkening
+        or ingress. Orbits are circular and edge-on.
+        Noise is simple and the search is simplified,
+        so real surveys use more careful methods.
+        Transit duration scales as the cube root of period.
+    </p>
+
+</section>
+
+</main>
+
+
+<!-- =========================================================
+     9. JAVASCRIPT
+     Simulation logic, calculations, canvas drawings, and UI events.
+     ========================================================= -->
+
+<script>
+
+
+// =========================================================
+// 10. GENERAL HELPERS, CONSTANTS, AND SAVED SETTINGS
+// =========================================================
+
+// Shortcuts for selecting elements from the HTML.
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+
+// Constants used throughout the simulation.
+
+const RS = 109.2;
+const DT = .25;
+const N = 14610;
+const D = 365.25;
+
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+// Main state object storing planet settings and experiment settings.
+
+let S = {
+    r: 1,
+    P: 365,
+    T: 3,
+    seed: 7,
+    inj: 0
+};
+
+
+// Load saved settings from local storage if available.
+
+try {
+    Object.assign(S, JSON.parse(localStorage.getItem('suntest')));
+} catch(e) {}
+
+S.inj = 0;
+
+
+// Save current settings to local storage.
+
+const save = () => {
+    try {
+        localStorage.setItem('suntest', JSON.stringify(S));
+    } catch(e) {}
+};
+
+
+// =========================================================
+// 11. MATHEMATICAL HELPER FUNCTIONS
+// =========================================================
+
+// Calculate transit depth based on planet radius.
+
+const dep = r => (r / RS) ** 2;
+
+
+// Estimate transit duration based on orbital period.
+
+const tdur = P => .54 * (P / D) ** (1 / 3);
+
+
+// Format numbers for display.
+
+const f = (x, n = 1) =>
+    x.toLocaleString(undefined, {
+        maximumFractionDigits: n
+    });
+
+
+// Planet control settings.
+//
+// Each setting includes:
+// - Name
+// - Minimum value
+// - Maximum value
+// - Step size
+// - Preset buttons
+// - Description
+
+const C = {
+
+    r: [
+        'Planet radius',
+        .1,
+        12,
+        .05,
+        [
+            ['Earth', 1],
+            ['Venus', .95],
+            ['Neptune', 3.88],
+            ['Jupiter', 11.2]
+        ],
+        'In Earth radii.'
+    ],
+
+    P: [
+        'Orbital period',
+        5,
+        500,
+        1,
+        [
+            ['10 d', 10],
+            ['50 d', 50],
+            ['100 d', 100],
+            ['365 d', 365]
+        ],
+        'Time for one complete orbit.'
+    ],
+
+    T: [
+        'Observation duration',
+        .5,
+        10,
+        .5,
+        [],
+        'How long the alien astronomer watches the Sun.'
+    ]
+
+};
+
+
+// Create HTML controls for a selected setting.
+
+const ctl = k => {
+
+    const c = C[k];
+
+    return `
+        <label>
+            ${c[0]}
+            <span class="o" data-k="${k}"></span>
+        </label>
+
+        <input
+            type="range"
+            data-k="${k}"
+            min="${c[1]}"
+            max="${c[2]}"
+            step="${c[3]}"
+            aria-label="${c[0]}"
+        >
+
+        <small>${c[5]}</small>
+
+    ` + c[4].map(p => `
+        <button
+            class="pre s"
+            data-k="${k}"
+            data-v="${p[1]}"
+        >
+            ${p[0]}
+        </button>
+    `).join('');
+
+};
+
+
+// Create the planet controls for both the designer and lab.
+
+$('#dctl').innerHTML = $('#lctl').innerHTML =
+    ctl('r') + ctl('P') + ctl('T');
+
+
+// =========================================================
+// 12. SIMULATED SOLAR DATA AND PLANET TRANSIT MODEL
+// =========================================================
+
+// Variables used to store generated data.
+
+let B, U, seedOf, M, mk = '';
+
+
+// Generate a repeatable simulated solar brightness series
+// containing rotation, drift, and random noise.
+
+function gen() {
+
+    if (seedOf == S.seed) return;
+
+    seedOf = S.seed;
+
+    let a = S.seed * 7919 + 13;
+
+    const rnd = () => {
+
+        a = a + 0x6D2B79F5 | 0;
+
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+
+    };
+
+    // Generate random noise.
+
+    const g = () =>
+        Math.sqrt(-2 * Math.log(rnd() + 1e-12))
+        * Math.cos(6.2832 * rnd());
+
+
+    const p1 = rnd() * 6.28;
+    const p2 = rnd() * 6.28;
+
+    U = rnd();
+
+    B = new Float64Array(N);
+
+    let w = 0;
+
+
+    // Generate brightness data for each time interval.
+
+    for (let i = 0; i < N; i++) {
+
+        const t = i * DT;
+
+        w = .998 * w + g() * 1.2e-5;
+
+        B[i] =
+
+            1
+
+            + 3e-4 * Math.sin(6.2832 * t / 27 + p1)
+
+            + 1.2e-4 * Math.sin(6.2832 * t / 9.3 + p2)
+
+            + w
+
+            + g() * 7e-5;
+
+    }
+
+}
+
+
+// Calculate the starting time of the planet transit.
+
+const t0 = () => (.1 + .8 * U) * S.P;
+
+
+// Apply the chosen planet transit dips to the generated solar data.
+
+function getM() {
+
+    gen();
+
+    const k = S.seed + '|' + S.r + '|' + S.P;
+
+    if (k == mk) return M;
+
+    mk = k;
+
+    M = new Float64Array(N);
+
+    const o0 = t0();
+    const d = tdur(S.P);
+    const dp = dep(S.r);
+
+
+    // Apply the transit effect to each brightness data point.
+
+    for (let i = 0; i < N; i++) {
+
+        const t = i * DT;
+
+        const tc =
+            o0 + Math.round((t + DT / 2 - o0) / S.P) * S.P;
+
+        const o = Math.max(
+            0,
+            Math.min(t + DT, tc + d / 2)
+            - Math.max(t, tc - d / 2)
+        ) / DT;
+
+        M[i] = B[i] * (1 - dp * o);
+
+    }
+
+    return M;
+
+}
+
+
+// Calculate the number of transits visible during observation.
+
+const vis = T => {
+
+    gen();
+
+    const L = T * D;
+    const o = t0();
+
+    return L > o + tdur(S.P) / 2
+        ? Math.floor((L - o) / S.P) + 1
+        : 0;
+
+};
+
+
+// =========================================================
+// 13. CANVAS DRAWING HELPERS
+// Draw the Sun, planets, and light curves.
+// =========================================================
+
+
+// Draw the Sun using a radial gradient.
+
+function sun(c, x, y, R) {
+
+    const g = c.createRadialGradient(
+        x, y, R * .15,
+        x, y, R
+    );
+
+    g.addColorStop(0, '#FFF0BC');
+    g.addColorStop(.75, '#FFCB70');
+    g.addColorStop(1, '#E08A2E');
+
+    c.fillStyle = g;
+
+    c.beginPath();
+    c.arc(x, y, R, 0, 7);
+    c.fill();
+
+}
+
+
+// Draw a planet using a radial gradient.
+
+function planet(c, x, y, r, R) {
+
+    const [a, b] = R < 1.3
+        ? ['#6FB6E8', '#2F6F4A']
+        : R < 2
+        ? ['#C9A27A', '#7a5a3a']
+        : R < 6
+        ? ['#7FD0E6', '#3b7fb3']
+        : ['#E3B77C', '#9b6335'];
+
+    const g = c.createRadialGradient(
+        x - r * .35,
+        y - r * .35,
+        r * .1,
+        x,
+        y,
+        r
+    );
+
+    g.addColorStop(0, a);
+    g.addColorStop(1, b);
+
+    c.fillStyle = g;
+
+    c.beginPath();
+    c.arc(x, y, Math.max(r, 1), 0, 7);
+    c.fill();
+
+
+    // Add simplified bands to larger planets.
+
+    if (R >= 6 && r > 6) {
+
+        c.save();
+        c.clip();
+
+        c.strokeStyle = '#0004';
+        c.lineWidth = r * .12;
+
+        for (let k = -1; k <= 1; k++) {
+
+            c.beginPath();
+
+            c.moveTo(x - r, y + k * r * .45);
+            c.lineTo(x + r, y + k * r * .45);
+
+            c.stroke();
+
+        }
+
+        c.restore();
+
+    }
+
+}
+
+
+// Calculate the overlapping area between two circles.
+
+function lens(R, r, d) {
+
+    if (d >= R + r) return 0;
+
+    if (d <= Math.abs(R - r))
+        return Math.PI * Math.min(R, r) ** 2;
+
+    const a = Math.acos(
+        (d * d + R * R - r * r) / (2 * d * R)
+    );
+
+    const b = Math.acos(
+        (d * d + r * r - R * R) / (2 * d * r)
+    );
+
+    return
+
+        R * R * a
+
+        + r * r * b
+
+        - .5 * Math.sqrt(
+            (-d + r + R)
+            * (d + r - R)
+            * (d - r + R)
+            * (d + r + R)
+        );
+
+}
+
+
+// Draw the Sun, moving planet, and a brightness curve on a canvas.
+
+function tr(cv, st, Rp, k) {
+
+    const c = cv.getContext('2d');
+
+    const W = cv.width;
+    const H = cv.height;
+
+    const R = H * .3;
+
+    const x0 = W / 2;
+    const y0 = H * .42;
+
+    const pr = R * Rp / RS;
+
+    const fr = x =>
+        lens(R, pr, Math.hypot(x * R, .2 * R))
+        / (Math.PI * R * R);
+
+
+    // Move the planet if animation is active.
+
+    if (st.play) {
+
+        st.x += .0045;
+
+        if (st.x > 1.5)
+            st.x = -1.5;
+
+    }
+
+
+    // Clear the canvas.
+
+    c.clearRect(0, 0, W, H);
+
+
+    // Draw the planet's path.
+
+    c.strokeStyle = '#8FA3BF55';
+    c.setLineDash([5, 6]);
+
+    c.beginPath();
+    c.moveTo(0, y0 + .2 * R);
+    c.lineTo(W, y0 + .2 * R);
+    c.stroke();
+
+    c.setLineDash([]);
+
+
+    // Draw the Sun.
+
+    c.save();
+
+    c.shadowColor = '#FFCB70';
+    c.shadowBlur = 40;
+
+    sun(c, x0, y0, R);
+
+    c.restore();
+
+
+    // Draw the planet.
+
+    planet(
+        c,
+        x0 + st.x * R,
+        y0 + .2 * R,
+        pr * k,
+        Rp
+    );
+
+
+    // Draw the brightness curve.
+
+    const mx = fr(0) || 1e-9;
+
+    const X = x =>
+        W * .1 + (x + 1.5) / 3 * W * .8;
+
+    const Y = v =>
+        H - 70 + v / mx * 50;
+
+    c.strokeStyle = '#55D6E8';
+    c.lineWidth = 2;
+
+    c.beginPath();
+
+    for (let i = 0; i <= 150; i++) {
+
+        const x = -1.5 + i * .02;
+
+        i
+            ? c.lineTo(X(x), Y(fr(x)))
+            : c.moveTo(X(x), Y(fr(x)));
+
+    }
+
+    c.stroke();
+
+    c.lineWidth = 1;
+
+
+    // Mark the planet's current position on the curve.
+
+    const cur = fr(st.x);
+
+    c.fillStyle = '#FFCB70';
+
+    c.beginPath();
+    c.arc(X(st.x), Y(cur), 5, 0, 7);
+    c.fill();
+
+
+    // Add curve label.
+
+    c.fillStyle = '#8FA3BF';
+    c.font = '12px sans-serif';
+
+    c.fillText(
+        'Brightness (zoomed to the dip)',
+        W * .1,
+        H - 6
+    );
+
+    return cur;
+
+}
+
+
+// Draw data plots, axes, labels, and optional transit markers.
+
+function plot(cv, sets, x0, x1, xl, yl, marks) {
+
+    const c = cv.getContext('2d');
+
+    const W = cv.width;
+    const H = cv.height;
+
+    const L = 76;
+    const R = 14;
+    const T = 14;
+    const Bt = 44;
+
+    c.clearRect(0, 0, W, H);
+
+
+    // Determine the range of data values.
+
+    let lo = 1e9;
+    let hi = -1e9;
+
+    sets.forEach(s => {
+
+        for (let i = s.i0; i < s.i1; i++) {
+
+            const v = s.y[i];
+
+            if (v < lo) lo = v;
+            if (v > hi) hi = v;
+
+        }
+
+    });
+
+
+    // Add padding around the graph.
+
+    const pd = (hi - lo) * .08 || 1e-4;
+
+    lo -= pd;
+    hi += pd;
+
+
+    // Convert data coordinates into canvas coordinates.
+
+    const X = x =>
+        L + (x - x0) / (x1 - x0) * (W - L - R);
+
+    const Y = y =>
+        H - Bt - (y - lo) / (hi - lo) * (H - Bt - T);
+
+
+    // Draw gridlines and axis labels.
+
+    c.font = '12px sans-serif';
+
+    for (let k = 0; k <= 5; k++) {
+
+        const y = lo + (hi - lo) * k / 5;
+        const x = x0 + (x1 - x0) * k / 5;
+
+        c.strokeStyle = '#223049';
+
+        c.beginPath();
+        c.moveTo(L, Y(y));
+        c.lineTo(W - R, Y(y));
+        c.stroke();
+
+        c.fillStyle = '#8FA3BF';
+        c.textAlign = 'right';
+
+        c.fillText(y.toFixed(5), L - 6, Y(y) + 4);
+
+        c.textAlign = 'center';
+
+        c.fillText(f(x), X(x), H - Bt + 16);
+
+    }
+
+
+    // Draw axis titles.
+
+    c.textAlign = 'center';
+
+    c.fillText(xl, (L + W) / 2, H - 6);
+
+    c.save();
+
+    c.translate(14, H / 2);
+    c.rotate(-Math.PI / 2);
+
+    c.fillText(yl, 0, 0);
+
+    c.restore();
+
+
+    // Draw optional vertical transit markers.
+
+    (marks || []).forEach(m => {
+
+        c.strokeStyle = '#8B7CFF';
+
+        c.beginPath();
+        c.moveTo(X(m), T);
+        c.lineTo(X(m), H - Bt);
+        c.stroke();
+
+    });
+
+
+    // Draw each data series.
+
+    sets.forEach((s, j) => {
+
+        c.strokeStyle = s.c;
+        c.lineWidth = 1.2;
+
+        c.beginPath();
+
+        const st = Math.max(
+            1,
+            Math.floor((s.i1 - s.i0) / (W * 2))
+        );
+
+        for (let i = s.i0; i < s.i1; i += st) {
+
+            const x = X(s.x ? s.x[i] : i * DT);
+            const y = Y(s.y[i]);
+
+            i == s.i0
+                ? c.moveTo(x, y)
+                : c.lineTo(x, y);
+
+        }
+
+        c.stroke();
+
+        c.fillStyle = s.c;
+        c.textAlign = 'left';
+
+        c.fillText(
+            '■ ' + s.l,
+            L + 10 + j * 230,
+            T + 14
+        );
+
+    });
+
+    c.lineWidth = 1;
+
+}
+
+
+// =========================================================
+// 14. PLANET DESIGNER PREVIEW
+// =========================================================
+
+// Draw a Sun and planet in the designer preview.
+
+function pv() {
+
+    const c = $('#pv').getContext('2d');
+
+    c.clearRect(0, 0, 320, 200);
+
+    c.save();
+
+    c.shadowColor = '#FFCB70';
+    c.shadowBlur = 30;
+
+    sun(c, 40, 100, 95);
+
+    c.restore();
+
+
+    // Draw the selected planet.
+
+    planet(
+        c,
+        240,
+        100,
+        8 + Math.sqrt(S.r) * 17,
+        S.r
+    );
+
+
+    // Display a scale explanation.
+
+    c.fillStyle = '#8FA3BF';
+    c.font = '12px sans-serif';
+
+    c.fillText(
+        'Not to scale: the Sun is really '
+        + f(RS / S.r, 1)
+        + '× wider than your planet',
+        8,
+        192
+    );
+
+}
+
+
+// =========================================================
+// 15. DETECTION LAB AND PERIOD SEARCH
+// =========================================================
+
+
+// Draw the simulated light curve in the detection lab.
+
+function labDraw() {
+
+    gen();
+
+    const n = Math.floor(S.T * D / DT);
+
+    const w = +$('#win').value;
+
+    const e = Math.min(n, w ? w / DT : n);
+
+    const sets = [
+        {
+            y: B,
+            i0: 0,
+            i1: e,
+            c: '#FFCB70',
+            l: 'Sun alone'
+        }
+    ];
+
+    const marks = [];
+
+
+    // If the planet has been injected, add the planet data.
+
+    if (S.inj) {
+
+        sets.push({
+            y: getM(),
+            i0: 0,
+            i1: e,
+            c: '#55D6E8',
+            l: 'Sun + injected planet'
+        });
+
+        if ($('#key').checked) {
+
+            for (let t = t0(); t < e * DT; t += S.P) {
+                marks.push(t);
+            }
+
+        }
+
+    }
+
+
+    // Draw the data.
+
+    plot(
+        $('#lc'),
+        sets,
+        0,
+        e * DT,
+        'Time (days)',
+        'Relative brightness',
+        marks
+    );
+
+}
+
+
+// Search a light curve across trial orbital periods
+// for a repeating transit-like dip.
+
+function detect(arr, n) {
+
+    const BW = .5;
+
+    const m = Math.floor(n / 2);
+
+    const r = new Float64Array(m);
+    const pre = new Float64Array(m + 1);
+    const x = new Float64Array(m);
+
+
+    // Bin the original data.
+
+    for (let j = 0; j < m; j++) {
+
+        r[j] = (arr[2 * j] + arr[2 * j + 1]) / 2;
+
+        pre[j + 1] = pre[j] + r[j];
+
+    }
+
+
+    // Detrend the data using a moving mean.
+
+    for (let j = 0; j < m; j++) {
+
+        const a = Math.max(0, j - 10);
+        const b = Math.min(m, j + 11);
+
+        x[j] = r[j] / ((pre[b] - pre[a]) / (b - a)) - 1;
+
+    }
+
+
+    // Estimate the noise level.
+
+    const s = Array.from(x, Math.abs).sort((a, b) => a - b);
+
+    const sg = 1.4826 * s[m >> 1];
+
+    const span = m * BW;
+
+    const pmin = 4.5;
+
+    const pmax = Math.min(520, span / 2);
+
+
+    if (pmax <= pmin)
+        return {ok: 0, sg};
+
+
+    // Determine how many trial periods to test.
+
+    const Q = Math.max(
+        200,
+        Math.min(
+            30000,
+            Math.ceil(Math.log(pmax / pmin) * span / (.6 * BW))
+        )
+    );
+
+
+    // Create arrays for trial-period calculations.
+
+    const sm = new Float64Array(1100);
+    const cn = new Int32Array(1100);
+
+    let best = {
+        snr: 0,
+        P: pmin,
+        dep: 0,
+        n: 0
+    };
+
+
+    // Search through different orbital periods.
+
+    for (let q = 0; q < Q; q++) {
+
+        const P = pmin * Math.pow(
+            pmax / pmin,
+            q / (Q - 1)
+        );
+
+        const nb = Math.round(P / BW);
+
+        const sc = nb / P;
+
+        sm.fill(0, 0, nb);
+        cn.fill(0, 0, nb);
+
+
+        // Fold data into bins based on the trial period.
+
+        for (let j = 0; j < m; j++) {
+
+            let b = ((j * BW) % P * sc) | 0;
+
+            if (b >= nb)
+                b = nb - 1;
+
+            sm[b] += x[j];
+            cn[b]++;
+
+        }
+
+
+        // Find the strongest repeating dip.
+
+        for (let b = 0; b < nb; b++) {
+
+            if (cn[b] > 1) {
+
+                const mean = sm[b] / cn[b];
+
+                const snr = -mean * Math.sqrt(cn[b]) / sg;
+
+                if (snr > best.snr) {
+
+                    best = {
+                        snr,
+                        P,
+                        dep: -mean,
+                        n: cn[b]
+                    };
+
+                }
+
+            }
+
+        }
+
+    }
+
+
+    return {
+        ok: 1,
+        ...best,
+        sg,
+        x,
+        m,
+        Q
+    };
+
+}
+
+
+// Determine the experiment's result category.
+
+function cls(r) {
+
+    if (!r.ok)
+        return ['INCONCLUSIVE', '#8B7CFF'];
+
+    if (
+        r.snr >= 7.1
+        && S.inj
+        && Math.abs(r.P - S.P) / S.P < .03
+    )
+        return ['PLANET DETECTED', '#55D6E8'];
+
+    if (r.snr < 5)
+        return ['PLANET NOT DETECTED', '#FFCB70'];
+
+    return ['INCONCLUSIVE', '#8B7CFF'];
+
+}
+
+
+// Run the detection algorithm and display the verdict and measurements.
+
+function search() {
+
+    const n = Math.floor(S.T * D / DT);
+
+    const r = detect(S.inj ? getM() : B, n);
+
+    const [lab, col] = cls(r);
+
+    const el = $('#res');
+
+    el.hidden = 0;
+
+
+    // Explain the result.
+
+    let why;
+
+    if (!r.ok) {
+
+        why =
+            'The observation is too short to see two transits '
+            + 'of any planet in the 4.5 to 520 day search range.';
+
+    }
+
+    else if (!S.inj) {
+
+        why =
+            'No planet was injected, so this is a control run. '
+            + 'Even the strongest dip is only noise.';
+
+    }
+
+    else if (lab == 'PLANET DETECTED') {
+
+        why =
+            `Dips repeat every about ${f(r.P)} days with `
+            + `signal-to-noise ${f(r.snr)}, above the 7.1 threshold, `
+            + 'and the period matches the injected planet.';
+
+    }
+
+    else if (lab == 'PLANET NOT DETECTED') {
+
+        why =
+            `The best repeating dip has signal-to-noise ${f(r.snr)}, `
+            + 'below 5, so it is no stronger than noise. '
+            + 'Try a bigger planet or a longer observation.';
+
+    }
+
+    else {
+
+        why =
+            `The best dip has signal-to-noise ${f(r.snr)}: `
+            + 'too weak to trust (needs 7.1) or at a period '
+            + 'that does not match. It may be noise or a harmonic '
+            + 'of the real period.';
+
+    }
+
+
+    // Display the verdict and results table.
+
+    el.innerHTML = `
+
+        <div class="verdict" style="color:${col}">
+            ${lab}
+        </div>
+
+        <p>${why}</p>
+
+        <table>
+
+            <tr>
+                <th>Estimated period</th>
+                <td>${r.ok ? f(r.P) + ' days' : 'none'}</td>
+            </tr>
+
+            <tr>
+                <th>Actual injected period</th>
+                <td>${S.inj ? S.P + ' days' : 'none (control)'}</td>
+            </tr>
+
+            <tr>
+                <th>Transit depth</th>
+                <td>
+                    ${S.inj
+                        ? f(dep(S.r) * 1e6, 0) + ' ppm injected'
+                        : 'none'
+                    }
+                    ${r.ok
+                        ? ', ' + f(r.dep * 1e6, 0) + ' ppm measured'
+                        : ''
+                    }
+                </td>
+            </tr>
+
+            <tr>
+                <th>Observation</th>
+                <td>${S.T} years</td>
+            </tr>
+
+            <tr>
+                <th>Visible transits</th>
+                <td>${S.inj ? vis(S.T) : 0}</td>
+            </tr>
+
+            <tr>
+                <th>Noise per 0.5-day bin</th>
+                <td>${f(r.sg * 1e6, 0)} ppm</td>
+            </tr>
+
+        </table>
+
+        <small>
+            A simplified educational algorithm:
+            detrend with a moving mean, fold at up to 30,000 trial periods,
+            and take the deepest repeating dip.
+        </small>
+
+    `;
+
+
+    // Draw the folded light curve if a search result is available.
+
+    if (r.ok) {
+
+        const nb = Math.round(r.P / .5);
+
+        const sm = new Float64Array(nb);
+        const cn = new Float64Array(nb);
+
+
+        // Fold the data at the detected period.
+
+        for (let j = 0; j < r.m; j++) {
+
+            let b = ((j * .5) % r.P / r.P * nb) | 0;
+
+            if (b >= nb)
+                b = nb - 1;
+
+            sm[b] += r.x[j];
+            cn[b]++;
+
+        }
+
+
+        // Calculate the folded brightness.
+
+        const y = Array.from(
+            sm,
+            (v, i) => 1 + v / (cn[i] || 1)
+        );
+
+        const xs = Array.from(
+            y,
+            (v, i) => i * r.P / nb
+        );
+
+
+        // Add a canvas to the result panel.
+
+        el.insertAdjacentHTML(
+            'beforeend',
+            '<canvas id="fc" width="1000" height="260"></canvas>'
+            + '<small>Data folded at the best period. '
+            + 'A real planet shows as a dip.</small>'
+        );
+
+
+        // Draw the folded curve.
+
+        plot(
+            $('#fc'),
+            [
+                {
+                    y,
+                    x: xs,
+                    i0: 0,
+                    i1: nb,
+                    c: '#8B7CFF',
+                    l: 'Folded brightness'
+                }
+            ],
+            0,
+            r.P,
+            'Days into orbit',
+            'Relative brightness'
+        );
+
+    }
+
+}
+
+
+// Compare detection performance across different observation durations.
+
+function compare() {
+
+    $('#st').textContent = ' Searching…';
+
+    $('#cmpo').innerHTML = '';
+
+
+    // Run comparisons after a short delay.
+
+    setTimeout(() => {
+
+        S.inj0 = S.inj;
+
+        const A = getM();
+
+
+        // Test five observation durations.
+
+        const rows = [.5, 1, 2, 5, 10].map(T => {
+
+            const r = detect(A, Math.floor(T * D / DT));
+
+            const sv = S.inj;
+
+            S.inj = 1;
+
+            const l = cls(r);
+
+            S.inj = sv;
+
+            return {
+                T,
+                r,
+                l,
+                v: vis(T)
+            };
+
+        });
+
+
+        // Display the comparison results.
+
+        $('#st').textContent = '';
+
+        $('#cmpo').innerHTML =
+
+            '<canvas id="cb" width="700" height="240"></canvas>'
+
+            + '<table>'
+
+            + '<tr><th>Years<th>Transits<th>Signal-to-noise<th>Result'
+
+            + rows.map(o =>
+
+                `<tr>
+                    <td>${o.T}
+                    <td>${o.v}
+                    <td>${o.r.ok ? f(o.r.snr) : 'n/a'}
+                    <td style="color:${o.l[1]}">${o.l[0]}
+                `
+
+            ).join('')
+
+            + '</table>'
+
+            + `<p>${
+                S.P >= 300
+                    ? 'A planet with a ' + S.P
+                      + '-day orbit shows only a few transits even in years '
+                      + 'of data, so short observations cannot even see two.'
+                    : 'More years means more transits to stack, '
+                      + 'which raises signal-to-noise.'
+            }</p>`;
+
+
+        // Draw the comparison bar chart.
+
+        const c = $('#cb').getContext('2d');
+
+        const mx = Math.max(
+            8,
+            ...rows.map(o => o.r.snr || 0)
+        ) * 1.15;
+
+        const Y = v => 200 - v / mx * 180;
+
+
+        // Draw bars for each observation duration.
+
+        rows.forEach((o, i) => {
+
+            const x = 60 + i * 125;
+
+            c.fillStyle = o.l[1];
+
+            c.fillRect(
+                x,
+                Y(o.r.snr || 0),
+                70,
+                200 - Y(o.r.snr || 0)
+            );
+
+            c.fillStyle = '#8FA3BF';
+            c.textAlign = 'center';
+
+            c.fillText(
+                o.T + ' yr',
+                x + 35,
+                220
+            );
+
+        });
+
+
+        // Draw detection threshold lines.
+
+        [
+            [7.1, '#55D6E8', 'detect 7.1'],
+            [5, '#8B7CFF', '5']
+        ].forEach(l => {
+
+            c.strokeStyle = l[1];
+            c.setLineDash([4, 4]);
+
+            c.beginPath();
+            c.moveTo(40, Y(l[0]));
+            c.lineTo(690, Y(l[0]));
+            c.stroke();
+
+            c.setLineDash([]);
+
+            c.fillStyle = l[1];
+            c.textAlign = 'left';
+
+            c.fillText(
+                l[2],
+                8,
+                Y(l[0]) + 4
+            );
+
+        });
+
+
+        // Add the chart title.
+
+        c.fillStyle = '#8FA3BF';
+
+        c.fillText(
+            'Signal-to-noise',
+            60,
+            14
+        );
+
+    }, 30);
+
+}
+
+
+// =========================================================
+// 16. SCIENCE CENTER DEMONSTRATIONS
+// =========================================================
+
+
+// Draw a selected planet overlapping the Sun.
+
+let sp = 1;
+
+function sizes() {
+
+    const c = $('#zc').getContext('2d');
+
+    const W = 500;
+    const H = 260;
+    const R = 120;
+
+    c.clearRect(0, 0, W, H);
+
+
+    // Draw the Sun.
+
+    c.save();
+
+    c.shadowColor = '#FFCB70';
+    c.shadowBlur = 30;
+
+    sun(c, W / 2, H / 2, R);
+
+    c.restore();
+
+
+    // Draw the planet over the Sun.
+
+    c.save();
+
+    c.beginPath();
+    c.arc(W / 2, H / 2, R, 0, 7);
+    c.clip();
+
+    planet(
+        c,
+        W / 2,
+        H / 2,
+        R * sp / RS,
+        sp
+    );
+
+    c.restore();
+
+
+    // Display the planet's transit depth.
+
+    $('#zt').textContent =
+
+        `Radius ${sp} Earth radii covers `
+        + `${(dep(sp) * 100).toFixed(4)}% of the Sun’s disk, `
+        + `a dip of ${f(dep(sp) * 1e6, 0)} ppm.`;
+
+}
+
+
+// Generate random values for the demonstration light curve.
+
+const nz = Array.from(
+    {length: 300},
+    () =>
+        Math.sqrt(-2 * Math.log(Math.random() + 1e-12))
+        * Math.cos(6.2832 * Math.random())
+);
+
+
+// Update the demonstration light curve.
+
+function samp() {
+
+    const d = +$('#s1').value;
+    const n = +$('#s2').value;
+    const k = +$('#s3').value;
+
+
+    // Generate brightness values with noise and transit dips.
+
+    const y = nz.map((z, i) => {
+
+        let v = 1 + z * n * 1e-6;
+
+        for (let j = 0; j < k; j++) {
+
+            if (Math.abs(i - 300 * (j + .5) / k) < 4)
+                v -= d * 1e-6;
+
+        }
+
+        return v;
+
+    });
+
+
+    // Create time values.
+
+    const x = nz.map((_, i) => i);
+
+
+    // Update labels.
+
+    $('#s1o').textContent = d + ' ppm';
+    $('#s2o').textContent = n + ' ppm';
+    $('#s3o').textContent = k;
+
+
+    // Draw the demonstration curve.
+
+    plot(
+        $('#sl'),
+        [
+            {
+                y,
+                x,
+                i0: 0,
+                i1: 300,
+                c: '#55D6E8',
+                l: 'Brightness'
+            }
+        ],
+        0,
+        300,
+        'Time (days)',
+        'Relative brightness'
+    );
+
+}
+
+
+// Coordinates for simplified sunspot illustrations.
+
+const sx = [
+
+    [.3, .2],
+    [-.4, .1],
+    [.1, -.45],
+    [-.2, -.3],
+    [.5, -.2],
+    [-.5, .4],
+    [.2, .55],
+    [-.1, .35],
+    [.55, .3],
+    [-.6, -.1],
+    [.0, .0],
+    [.35, -.6]
+
+];
+
+
+// Draw sunspots based on the selected number.
+
+function spots() {
+
+    const n = +$('#sn').value;
+
+    const c = $('#ss').getContext('2d');
+
+    c.clearRect(0, 0, 260, 260);
+
+
+    // Draw the Sun.
+
+    sun(c, 130, 130, 110);
+
+
+    // Draw the selected sunspot groups.
+
+    c.fillStyle = '#3a1c08';
+
+    sx.slice(0, n).forEach(p => {
+
+        c.beginPath();
+
+        c.arc(
+            130 + p[0] * 100,
+            130 + p[1] * 100,
+            6,
+            0,
+            7
+        );
+
+        c.fill();
+
+    });
+
+
+    // Update the sunspot count.
+
+    $('#sso').textContent = n;
+
+
+    // Explain the effect of sunspots.
+
+    $('#stx').textContent =
+
+        `${n} groups dim the Sun by about ${n * 250} ppm, `
+
+        + `${n ? f(n * 250 / 84, 1) + '× Earth’s transit depth' : 'so none right now'}.`;
+
+}
+
+
+// =========================================================
+// 17. EVENT LISTENERS, PAGE NAVIGATION, AND ANIMATION LOOP
+// =========================================================
+
+
+// Set initial animation states.
+
+const HS = {
+    x: -1.5,
+    play: !RM
+};
+
+const TS = {
+    x: -1.5,
+    play: !RM
+};
+
+const SS = {
+    x: -1.5,
+    play: false
+};
+
+
+// Clear the result panel when settings change.
+
+function clr() {
+
+    $('#res').hidden = 1;
+
+    $('#cmpo').innerHTML = '';
+
+}
+
+
+// Update controls, statistics, and visualizations.
+
+function refresh() {
+
+    gen();
+
+    const d = dep(S.r);
+
+
+    // Calculate values displayed in the statistics.
+
+    const V = {
+
+        rad: f(S.r, 2) + ' R⊕',
+
+        per: S.P + ' days',
+
+        ppm: f(d * 1e6, 0) + ' ppm',
+
+        pct: (d * 100).toFixed(4) + '%',
+
+        exp: Math.floor(S.T * D / S.P) + ' transits',
+
+        dur: S.T + ' years',
+
+        td: f(tdur(S.P) * 24) + ' hours'
+
+    };
+
+
+    // Update sliders.
+
+    $$('input[data-k]').forEach(i => {
+
+        i.value = S[i.dataset.k];
+
+    });
+
+
+    // Update setting labels.
+
+    $$('.o[data-k]').forEach(o => {
+
+        const k = o.dataset.k;
+
+        o.textContent =
+
+            k == 'r'
+                ? f(S.r, 2) + ' R⊕'
+
+            : k == 'P'
+                ? S.P + ' days'
+
+            : S.T + ' years';
+
+    });
+
+
+    // Update statistics.
+
+    $$('[data-v]').forEach(e => {
+
+        e.textContent = V[e.dataset.v];
+
+    });
+
+
+    // Update preset button highlights.
+
+    $$('.pre').forEach(b => {
+
+        b.classList.toggle(
+            'on',
+            S[b.dataset.k] == b.dataset.v
+        );
+
+    });
+
+
+    // Update visible transit count.
+
+    $('#vis').textContent = S.inj
+        ? vis(S.T)
+        : 'none yet';
+
+
+    // Update visualizations if their pages are visible.
+
+    if (!$('#designer').hidden)
+        pv();
+
+    if (!$('#lab').hidden)
+        labDraw();
+
+}
+
+
+// Handle setting changes.
+
+function change(k) {
+
+    TS.x = -1.5;
+
+    clr();
+
+    save();
+
+    refresh();
+
+}
+
+
+// Listen for slider input.
+
+document.addEventListener('input', e => {
+
+    const k = e.target.dataset && e.target.dataset.k;
+
+    if (k) {
+
+        S[k] = +e.target.value;
+
+        change(k);
+
+    }
+
+});
+
+
+// Listen for preset button clicks.
+
+document.addEventListener('click', e => {
+
+    const b = e.target.closest('.pre');
+
+    if (b) {
+
+        S[b.dataset.k] = +b.dataset.v;
+
+        change(b.dataset.k);
+
+    }
+
+});
+
+
+// Planet simulation controls.
+
+$('#pl').onclick = () => TS.play = 1;
+
+$('#pa').onclick = () => TS.play = 0;
+
+$('#rs').onclick = () => {
+
+    TS.x = -1.5;
+
+    TS.play = 0;
+
+};
+
+
+// Detection lab controls.
+
+$('#inj').onclick = () => {
+
+    S.inj = 1;
+
+    clr();
+
+    refresh();
+
+};
+
+$('#srch').onclick = search;
+
+$('#reg').onclick = () => {
+
+    S.seed++;
+
+    clr();
+
+    refresh();
+
+};
+
+$('#rst').onclick = () => {
+
+    S.inj = 0;
+
+    S.seed = 7;
+
+    clr();
+
+    refresh();
+
+};
+
+$('#cmp').onclick = compare;
+
+
+// Update the lab chart when view settings change.
+
+$('#win').onchange = $('#key').onchange = labDraw;
+
+
+// Science Center controls.
+
+$('#scrub').oninput = e => SS.x = e.target.value / 100;
+
+
+$$('.zb').forEach(b => {
+
+    b.onclick = () => {
+
+        sp = +b.dataset.z;
+
+        sizes();
+
+    };
+
+});
+
+
+// Light curve demonstration sliders.
+
+['s1', 's2', 's3'].forEach(i => {
+
+    $('#' + i).oninput = samp;
+
+});
+
+
+// Sunspot demonstration slider.
+
+$('#sn').oninput = spots;
+
+
+// Show the section selected by the URL hash
+// and update the navigation highlight.
+
+function route() {
+
+    let h = (location.hash || '#home').slice(1);
+
+    const e = $('#' + h);
+
+    if (!e || !e.classList.contains('pg'))
+        h = 'home';
+
+
+    // Hide all sections except the selected one.
+
+    $$('.pg').forEach(s => {
+
+        s.hidden = s.id != h;
+
+    });
+
+
+    // Update the active navigation link.
+
+    $$('nav a').forEach(a => {
+
+        a.classList.toggle(
+            'on',
+            a.hash == '#' + h
+        );
+
+    });
+
+
+    // Reset scroll position.
+
+    scrollTo(0, 0);
+
+
+    // Refresh page content.
+
+    refresh();
+
+
+    // Initialize Science Center demonstrations.
+
+    if (h == 'science') {
+
+        sizes();
+
+        samp();
+
+        spots();
+
+    }
+
+}
+
+
+// Listen for navigation changes.
+
+addEventListener('hashchange', route);
+
+
+// Animation loop.
+//
+// Updates the home and designer planet illustrations continuously.
+
+(function frame() {
+
+    requestAnimationFrame(frame);
+
+
+    // Home page animation.
+
+    if (!$('#home').hidden) {
+
+        $('#hb').textContent =
+
+            tr($('#hc'), HS, 11.2, 1) >= 0
+
+                ? (1 - tr(
+                    $('#hc'),
+                    {x: HS.x, play: 0},
+                    11.2,
+                    1
+                )).toFixed(5)
+
+                : '';
+
+    }
+
+
+    // Planet Designer animation.
+
+    if (!$('#designer').hidden) {
+
+        const fr = tr(
+            $('#tc'),
+            TS,
+            S.r,
+            $('#ex').checked ? 10 : 1
+        );
+
+        $('#tb').textContent =
+
+            `Relative brightness ${(1 - fr).toFixed(6)} `
+            + `(${f(fr * 1e6, 0)} ppm below normal)`;
+
+    }
+
+
+    // Science Center animation.
+
+    if (!$('#science').hidden)
+        tr($('#sc'), SS, 11.2, 1);
+
+
+})();
+
+
+// Initialize the application.
+
+route();
+
+
+</script>
+
+</body>
+</html>
