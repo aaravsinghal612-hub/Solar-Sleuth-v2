@@ -62,7 +62,7 @@ No additional software or server setup is required for the basic version.
 
 ## Demo Video
 
-[Watch the Sun Test Demonstration Video](INSERT-YOUR-VIDEO-LINK-HERE)
+[Watch the Sun Test Demonstration Video][(https://aaravsinghal612-hub.github.io/Solar-Sleuth-v2/)
 
 The demonstration video walks through each page of Sun Test and showcases the project's interactive features.
 
